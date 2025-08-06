@@ -27,7 +27,7 @@ namespace AionChatServer.Services
 
 		public static void BroadcastMessage(Message P_0)
 		{
-			Logger.Msg($"[频道ID:{P_0.Channel.ChannelId}][角色ID:{P_0.SenderClient.ClientId}]{P_0.SenderClient.CharName}:{Encoding.Unicode.GetString(P_0.Text)}");
+			Logger.Msg($"[ChannelID:{P_0.Channel.ChannelId}][CharID:{P_0.SenderClient.ClientId}]{P_0.SenderClient.CharName}:{Encoding.Unicode.GetString(P_0.Text)}");
 			foreach (ChatClient value in clients.Values)
 			{
 				if (value.IsInChannel(P_0.Channel))

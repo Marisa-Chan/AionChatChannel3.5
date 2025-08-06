@@ -55,7 +55,7 @@ namespace AionChatServer
 
 		private static void WriteLog(string P_0)
 		{
-			using FileStream fileStream = new FileStream("logs\\log-" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt", FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+			using FileStream fileStream = new FileStream("logs" + Path.DirectorySeparatorChar + "log-" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt", FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
 			using StreamWriter streamWriter = new StreamWriter(fileStream);
 			streamWriter.WriteLine(P_0);
 			streamWriter.Flush();
@@ -66,7 +66,7 @@ namespace AionChatServer
 		private static void WriteMessage(string P_0)
 		{
 			Console.WriteLine(P_0);
-			using FileStream fileStream = new FileStream("logs\\message-" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt", FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
+			using FileStream fileStream = new FileStream("logs" + Path.DirectorySeparatorChar + "message-" + DateTime.Now.ToString("yyyy-MM-dd") + ".txt", FileMode.Append, FileAccess.Write, FileShare.ReadWrite);
 			using StreamWriter streamWriter = new StreamWriter(fileStream);
 			streamWriter.WriteLine(P_0);
 			streamWriter.Flush();

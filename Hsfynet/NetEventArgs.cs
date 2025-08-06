@@ -24,7 +24,7 @@ namespace Hsfynet
 
 		public NetEventArgs(TcpClient P_0)
 		{
-			TcpClient = P_0 ?? throw new ArgumentNullException("客户端TcpClient为空");
+			TcpClient = P_0 ?? throw new ArgumentNullException("TcpClient NULL");
 		}
 
 		public NetEventArgs(Exception P_0)

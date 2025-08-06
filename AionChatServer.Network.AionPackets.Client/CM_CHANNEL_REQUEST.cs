@@ -23,7 +23,7 @@ namespace AionChatServer.Network.AionPackets.Client
 					base.Connection.SendPacket(new SM_CHANNEL_RESPONSE(channel, num));
 					return;
 				}
-				Logger.Warn($"无法找到对应频道:channelIndex={num},Identifier={Encoding.Unicode.GetString(array)}");
+				Logger.Warn($"Unable to find channel: channelIndex={num},Identifier={Encoding.Unicode.GetString(array)}");
 			}
 		}
 	}

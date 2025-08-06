@@ -28,7 +28,7 @@ namespace AionChatServer.Network.GameServerPackets.Client
 			ReadD();
 			ReadD();
 			ReadD();
-			Logger.Info($"[GS]:完成与游戏服务器ID[{num2}]的数据同步[{@string}][{num3}:{num4}]", ConsoleColor.Green);
+			Logger.Info($"[GS]: [{num2}] complete sync data [{@string}][{num3}:{num4}]", ConsoleColor.Green);
 		}
 	}
 }

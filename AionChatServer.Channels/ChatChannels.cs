@@ -19,10 +19,10 @@ namespace AionChatServer.Channels
 			{
 				if (!File.Exists("worldid.xml"))
 				{
-					Logger.Error("没有找到worldid.xml文件，频道数据将不完整！");
+					Logger.Error("Not found worldid.xml, channel data incomplete!");
 					return;
 				}
-				Logger.Info("首次加载worldid.xml并初始化所有聊天频道数据", ConsoleColor.Yellow);
+				Logger.Info("Load worldid.xml first time and init chat channel data", ConsoleColor.Yellow);
 				foreach (XElement item in XDocument.Load("worldid.xml").Elements("world_id").Descendants("data"))
 				{
 					if (item.Attribute("id") != null)

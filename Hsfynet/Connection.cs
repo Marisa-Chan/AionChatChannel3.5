@@ -64,11 +64,11 @@ namespace Hsfynet
 					AbstractClientPacket packet = GetPacket(num2);
 					if (packet == null)
 					{
-						Log($"收到未知的数据包[{IP}:{Port}]>> Opcode:{num2}, Data:{BitConverter.ToString(array).Replace("-", " ")}", LoggerType.PACKET);
+						Log($"Unknown data packet received [{IP}:{Port}]>> Opcode:{num2}, Data:{BitConverter.ToString(array).Replace("-", " ")}", LoggerType.PACKET);
 					}
 					else
 					{
-						Log($"收到[{IP}:{Port}]>>{packet.GetType().Name}, Opcode:{num2}, Data:{BitConverter.ToString(array).Replace("-", " ")}", LoggerType.PACKET);
+						Log($"Receive [{IP}:{Port}]>>{packet.GetType().Name}, Opcode:{num2}, Data:{BitConverter.ToString(array).Replace("-", " ")}", LoggerType.PACKET);
 						packet.Write(array);
 						packet.Position = 0L;
 						packet.Connection = this;
@@ -139,7 +139,7 @@ namespace Hsfynet
 			int serverPacketOpcode = GetServerPacketOpcode(P_0.GetType());
 			if (serverPacketOpcode == 16777215)
 			{
-				Log("该封包的编号还未定义 " + P_0.GetType().Name, LoggerType.PACKET);
+				Log("Packet id not defined " + P_0.GetType().Name, LoggerType.PACKET);
 				return;
 			}
 			P_0.Opcode = serverPacketOpcode;
@@ -150,7 +150,7 @@ namespace Hsfynet
 			}
 			catch (Exception ex)
 			{
-				Log("发送SM封包失败:" + ex.Message, LoggerType.ERROR);
+				Log("Failed to send SM packet:" + ex.Message, LoggerType.ERROR);
 			}
 		}
 

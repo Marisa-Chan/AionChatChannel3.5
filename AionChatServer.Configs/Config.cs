@@ -31,7 +31,7 @@ namespace AionChatServer.Configs
 					Logger.Error("Can not find the file:worldid.xml");
 					return;
 				}
-				Logger.Info("正在加载配置文件文件Config.xml", ConsoleColor.Yellow);
+				Logger.Info("Loading config: Config.xml", ConsoleColor.Yellow);
 				XElement xElement = XDocument.Load("Config.xml").Elements("hsfy").ElementAt(0);
 				XElement xElement2 = xElement.Element("cs_port");
 				if (xElement2 != null)
@@ -58,9 +58,9 @@ namespace AionChatServer.Configs
 				{
 					ShowPacketName = bool.Parse(xElement2.Value);
 				}
-				Logger.Info($"设置聊天消息显示到控制台：{ShowMsgInConsole}");
-				Logger.Info($"设置聊天消息记录到日志文件：{ShowMsgLog}");
-				Logger.Info($"设置显示数据包封包名：{ShowPacketName}");
+				Logger.Info($"Show chat messages in console: {ShowMsgInConsole}");
+				Logger.Info($"Log chat messages to log file: {ShowMsgLog}");
+				Logger.Info($"Display data packet name: {ShowPacketName}");
 			}
 			catch (Exception ex)
 			{

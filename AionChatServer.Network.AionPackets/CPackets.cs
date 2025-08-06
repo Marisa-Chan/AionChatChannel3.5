@@ -23,7 +23,7 @@ namespace AionChatServer.Network.AionPackets
 			AddServerPacket(2, typeof(SM_PLAYER_AUTH_RESPONSE));
 			AddServerPacket(17, typeof(SM_CHANNEL_RESPONSE));
 			AddServerPacket(26, typeof(SM_CHANNEL_MESSAGE));
-			Logger.Info("初始化客户端封包成功");
+			Logger.Info("Client packets initialized");
 		}
 
 		public static void AddClientPacket(int id, BasePacket type)

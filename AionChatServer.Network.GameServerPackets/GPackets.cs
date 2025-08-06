@@ -22,7 +22,7 @@ namespace AionChatServer.Network.GameServerPackets
 			AddClientPacket(5, new C_PLAYER_LOGOUT());
 			AddServerPacket(7, typeof(S_CONNECTED));
 			AddServerPacket(3, typeof(S_PLAYER_ENTER));
-			Logger.Info("初始化游戏服务器封包成功");
+			Logger.Info("GameServer packets initialized");
 		}
 
 		public static void AddClientPacket(int id, BasePacket type)

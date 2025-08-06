@@ -25,7 +25,7 @@ namespace AionChatServer.Network.AionPackets.Client
 			{
 				string text = Encoding.Unicode.GetString(array).Split('@')[0];
 				string @string = Encoding.Unicode.GetString(array2);
-				Logger.Info($"玩家申请进入频道 账号[{@string}] 角色名[{text}]", ConsoleColor.Yellow);
+				Logger.Info($"Player apply join [{@string}] char name [{text}]", ConsoleColor.Yellow);
 				ChatService.RegisterPlayerConnection(new ChatClient(num, text, @string, array3, array, (CConnection)base.Connection));
 			}
 			catch (Exception ex)

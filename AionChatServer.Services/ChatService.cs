@@ -40,12 +40,12 @@ namespace AionChatServer.Services
 				BroadcastService.RemoveClient(chatClient2);
 				if (chatClient2.Connection != null)
 				{
-					Logger.Info($"玩家退出频道：账号[{chatClient2.AccountName}] 角色名[{chatClient2.CharName}]", ConsoleColor.Yellow);
+					Logger.Info($"Player exit channel: account [{chatClient2.AccountName}] charname [{chatClient2.CharName}]", ConsoleColor.Yellow);
 					chatClient2.Connection.Close();
 				}
 				else
 				{
-					Logger.Warn($"收到没有通过认证的玩家[ID:{chatClient2.ClientId}][{P_0}]退出频道请求.");
+					Logger.Warn($"Not verified player [ID:{chatClient2.ClientId}][{P_0}] reques to exit channel.");
 				}
 			}
 		}
@@ -69,7 +69,7 @@ namespace AionChatServer.Services
 				}
 				else
 				{
-					Logger.Warn("当前游戏服务器未连接,玩家申请进入频道失败。");
+					Logger.Warn("GameServer is not connected, player enter channel failed.");
 				}
 			}
 		}

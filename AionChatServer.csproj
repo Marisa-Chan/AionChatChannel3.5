@@ -16,6 +16,17 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <RootNamespace />
   </PropertyGroup>
+
+  <!-- Do not include for non windows build -->
+  <ItemGroup Condition="!$(RuntimeIdentifier.StartsWith('win'))">
+    <Compile Remove="AionChatServer/RegistryHelp.cs" />
+  </ItemGroup>
+  
+  <!-- If windows define OS_WINDOWS-->
+  <PropertyGroup Condition="$(RuntimeIdentifier.StartsWith('win'))">
+    <DefineConstants>$(DefineConstants);OS_WINDOWS</DefineConstants>
+  </PropertyGroup>
+  
   <ItemGroup />
   <ItemGroup>
     <Reference Include="System.Private.CoreLib">
